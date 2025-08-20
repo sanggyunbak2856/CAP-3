@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog id="DocTypeValueHelp"
+                title="분개 유형 선택"
+                search=".onVhCurrencySearch"
+                confirm=".onVhDocTypeConfirm"
+                items="{masterModel>/DocumentTypes}">
+      <StandardListItem
+        title="{masterModel>code}"
+        description="{masterModel>name}"/>
+  </SelectDialog>
+</core:FragmentDefinition>

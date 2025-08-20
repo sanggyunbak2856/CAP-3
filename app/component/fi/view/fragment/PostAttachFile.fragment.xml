@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <UploadCollection
+      id="attachUC"
+      instantUpload="false"
+      multiple="true"
+      sameFilenameAllowed="false"
+      noDataText="파일이 없습니다."
+      noDataDescription="업로드할 파일을 드롭하거나 '업로드' 버튼을 사용하십시오."
+      change=".onAttachmentChange"
+      fileDeleted=".onAttachmentFileDeleted"
+      items="{attach>/items}">
+
+    <items>
+      <UploadCollectionItem
+        documentId="{attach>id}"
+        fileName="{attach>fileName}"
+        mimeType="{attach>mimeType}"
+        url="{attach>downloadUrl}"
+        enableEdit="false"
+        visibleEdit="false"
+        enableDelete="{= ${attach>rawFile} ? true : false }"
+        visibleDelete="{= ${attach>rawFile} ? true : false }"/>
+    </items>
+  </UploadCollection>
+</core:FragmentDefinition>

@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog id="LedgerGroupValueHelp"
+                title="원장 그룹 선택"
+                search=".onVhLedgerGroupSearch"
+                confirm=".onVhLedgerGroupConfirm"
+                items="{masterModel>/LedgerGroups}">
+      <StandardListItem
+        title="{masterModel>code}"
+        description="{masterModel>name}"/>
+  </SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,62 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Table id="balanceTable"
+         width="100%"
+         mode="None"
+         inset="false"
+         sticky="ColumnHeaders">
+
+    <!-- 테이블 자체의 헤더에 툴바 삽입 -->
+    <headerToolbar>
+      <Toolbar>
+        <Title text="잔액"/>
+        <ToolbarSpacer/>
+      </Toolbar>
+    </headerToolbar>
+
+    <columns>
+      <Column><header><Text text="유형"/></header></Column>
+      <Column width="12rem"><header><Text text="유형 코드"/></header></Column>
+      <Column width="14rem"><header><Text text="차변"/></header></Column>
+      <Column width="14rem"><header><Text text="대변"/></header></Column>
+      <Column width="14rem"><header><Text text="총계"/></header></Column>
+    </columns>
+
+    <items>
+      <!-- 1) 거래 통화 -->
+      <ColumnListItem type="Inactive">
+        <cells>
+          <Text text="거래 통화"/>
+          <Input value="00" width="10rem"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD" state="Success" emphasized="true"/>
+        </cells>
+      </ColumnListItem>
+
+      <!-- 2) 회사 코드 통화 -->
+      <ColumnListItem type="Inactive">
+        <cells>
+          <Text text="회사 코드 통화"/>
+          <Input value="10" width="10rem"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD" state="Success" emphasized="true"/>
+        </cells>
+      </ColumnListItem>
+
+      <!-- 3) 그룹 통화 -->
+      <ColumnListItem type="Inactive">
+        <cells>
+          <Text text="그룹 통화"/>
+          <Input value="30" width="10rem"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD"/>
+          <ObjectNumber number="0.00" unit="USD" state="Success" emphasized="true"/>
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+</core:FragmentDefinition>

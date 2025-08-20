@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog id="PartnerBAValueHelp"
+                title="원장 그룹 선택"
+                search=".onVhCurrencySearch"
+                confirm=".onVhPartnerBAConfirm"
+                items="{masterModel>/BusinessAreas}">
+      <StandardListItem
+        title="{masterModel>code}"
+        description="{masterModel>name}"/>
+  </SelectDialog>
+</core:FragmentDefinition>

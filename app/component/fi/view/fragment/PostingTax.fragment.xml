@@ -1,0 +1,84 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:t="sap.ui.table">
+
+  <VBox>
+    <!-- 제목 / 업로드 버튼 (FileUploader는 XML에 두지 않음) -->
+    <Toolbar class="sapUiMediumMarginTop sapUiTinyMarginBottom">
+      <Title id="taxTitle" text="세금 항목 (0)"/>
+      <ToolbarSpacer/>
+      <Button type="Transparent"
+              icon="sap-icon://upload"
+              text="업로드"
+              press=".onTaxCsvOpen"/>
+    </Toolbar>
+
+    <!-- 세금 항목 테이블 (tax 모델 바인딩) -->
+    <t:Table id="taxTable"
+             rows="{tax>/taxes}"
+             selectionMode="None"
+             visibleRowCountMode="Auto"
+             minAutoRowCount="5"
+             width="auto"
+             noData="데이터가 없습니다.">
+
+      <t:columns>
+        <t:Column width="9rem">
+          <Label text="세금 아이템 번호"/>
+          <t:template><Text text="{tax>taxItemNo}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem">
+          <Label text="G/L 계정"/>
+          <t:template><Text text="{tax>glAccount_id}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem" hAlign="End">
+          <Label text="차변 금액(DC)"/>
+          <t:template><Text text="{tax>debitDC}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem" hAlign="End">
+          <Label text="대변 금액(DC)"/>
+          <t:template><Text text="{tax>creditDC}"/></t:template>
+        </t:Column>
+
+        <t:Column width="14rem" hAlign="End">
+          <Label text="세액(현지 통화)"/>
+          <t:template><Text text="{tax>taxAmountLC1}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem" hAlign="End">
+          <Label text="LC 2 세금"/>
+          <t:template><Text text="{tax>taxAmountLC2}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem" hAlign="End">
+          <Label text="LC 3 세금"/>
+          <t:template><Text text="{tax>taxAmountLC3}"/></t:template>
+        </t:Column>
+
+        <t:Column width="14rem">
+          <Label text="조세 관할 구역"/>
+          <t:template><Text text="{tax>jurisdictionCode}"/></t:template>
+        </t:Column>
+
+        <t:Column width="10rem">
+          <Label text="세금 코드"/>
+          <t:template><Text text="{tax>taxCode}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem" hAlign="End">
+          <Label text="표준 금액"/>
+          <t:template><Text text="{tax>baseAmount}"/></t:template>
+        </t:Column>
+
+        <t:Column width="12rem">
+          <Label text="조건 유형"/>
+          <t:template><Text text="{tax>conditionType}"/></t:template>
+        </t:Column>
+      </t:columns>
+    </t:Table>
+  </VBox>
+</core:FragmentDefinition>

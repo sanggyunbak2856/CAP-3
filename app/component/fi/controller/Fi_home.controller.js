@@ -6,6 +6,10 @@
 
         onGLMaster: function() {
             this.getOwnerComponent().getRouter().navTo("GLMaster");
+        },
+
+        onPosting: function() {
+            this.getOwnerComponent().getRouter().navTo("Posting");
         }
 
     });

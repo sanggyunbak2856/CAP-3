@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog id="GLAccountValueHelp"
+                title="G/L 계정 선택"
+                search=".onVhGLAccountSearch"
+                confirm=".onVhGLAccountConfirm"
+                items="{masterModel>/GLAccounts}">
+      <StandardListItem
+        title="{masterModel>id}"
+        description="{masterModel>name}"/>
+  </SelectDialog>
+</core:FragmentDefinition>

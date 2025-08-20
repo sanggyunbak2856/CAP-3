@@ -1,0 +1,96 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+
+  <f:Form editable="true">
+    <f:layout>
+      <f:ResponsiveGridLayout
+        labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+        columnsXL="3" columnsL="3" columnsM="1"
+        adjustLabelSpan="false" singleContainerFullSize="false"/>
+    </f:layout>
+
+    <f:formContainers>
+      <f:FormContainer>
+        <f:formElements>
+          <f:FormElement label="분개일:">
+            <f:fields>
+              <DatePicker id="headerPostingDate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" placeholder="dd.MM.yyyy" required="true"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="전기일:">
+            <f:fields>
+              <DatePicker id="headerDocumentDate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" placeholder="dd.MM.yyyy" required="true"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="기간:">
+            <f:fields><Input id="headerDocumentPeriod" type="Number"/> </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="분개 유형:">
+            <f:fields>
+              <Input id="headerDocumentType" required="true" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onVhDocType"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="환산일:">
+            <f:fields>
+              <DatePicker id="headerTranslationDate" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" placeholder="dd.MM.yyyy"/>
+            </f:fields>
+          </f:FormElement>
+        </f:formElements>
+      </f:FormContainer>
+
+      <f:FormContainer>
+        <f:formElements>
+          <f:FormElement label="회사 코드:*">
+            <f:fields>
+              <Input id="headerCompany" required="true" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onVhCompany"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="거래 통화:*">
+            <f:fields>
+              <Input id="headerCurrency" required="true" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onVhCurrency"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="원장 그룹:">
+            <f:fields>
+              <Input id="headerLedgerGroup" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onVhLedgerGroup"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="참조:">
+            <f:fields><Input id="headerReference"/></f:fields>
+          </f:FormElement>
+        </f:formElements>
+      </f:FormContainer>
+
+      <f:FormContainer>
+        <f:formElements>
+          <f:FormElement label="회사 간 거래:">
+            <f:fields><Input id="headerCompanyDeal"/> </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="파트너 사업 영역:">
+            <f:fields>
+              <Input id="headerPartnerBusinessArea" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onVhPartnerBA"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="헤더 텍스트:">
+            <f:fields><Input id="headerHeaderText"/></f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="환율:">
+            <f:fields><Input id="headerExchangeRate" type="Number"/></f:fields>
+          </f:FormElement>
+        </f:formElements>
+      </f:FormContainer>
+    </f:formContainers>
+  </f:Form>
+</core:FragmentDefinition>

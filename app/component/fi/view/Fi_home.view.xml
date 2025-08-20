@@ -7,7 +7,13 @@
                 <HBox width="100%" height="3rem">
                     <Title text="응용 개발" />
                 </HBox>
-
+                <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="일반 분개 전기"
+                    press=".onPosting">
+                        <TileContent>
+                        <ImageContent src="sap-icon://survey" />
+                        </TileContent>
+                </GenericTile>
                 <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop"
                     header="G/L 계정 마스터 관리"
                     press=".onGLMaster">

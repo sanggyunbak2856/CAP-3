@@ -1,0 +1,97 @@
+<mvc:View controllerName="project1.component.fi.controller.Posting"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:ux="sap.uxap"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page showHeader="true">
+    <subHeader>
+      <Toolbar>
+        <Button icon="sap-icon://nav-back" type="Transparent" press="onFiHome"/>
+        <Title text="일반 분개 전기" level="H4" class="sapUiTinyMarginBegin"/>
+        <ToolbarSpacer/>
+      </Toolbar>
+    </subHeader>
+
+    <ux:ObjectPageLayout
+      id="PostingPageLayout"
+      upperCaseAnchorBar="false"
+      showAnchorBar="true"
+      useIconTabBar="false">
+
+      <ux:sections>
+
+        <!-- 섹션 1: 헤더 -->
+        <ux:ObjectPageSection title="헤더" titleUppercase="false">
+          <ux:subSections>
+            <!-- 헤더 입력 -->
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.PostingHeader" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+
+            <!-- 개별 항목 -->
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.PostingItem" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+
+            <!-- 세금 항목 -->
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.PostingTax" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- 섹션 2: 첨부파일 -->
+        <ux:ObjectPageSection title="첨부파일" titleUppercase="false">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.PostAttachFile" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- (옵션) 섹션 3: 노트 -->
+        <ux:ObjectPageSection title="노트" titleUppercase="false">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                	<FeedInput
+                        id="headerFeed"
+                        post="onPost"
+                        showIcon="false" />
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- (옵션) 섹션 4: 잔액 -->
+        <ux:ObjectPageSection title="잔액" titleUppercase="false">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.PostingCash" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+      </ux:sections>
+    </ux:ObjectPageLayout>
+
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <Button type="Emphasized" text="전개" press="onPost"/>
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>
