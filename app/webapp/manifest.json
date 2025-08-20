@@ -1,5 +1,5 @@
 {
-  "_version": "1.65.0",
+  "_version": "1.42.0",
   "sap.app": {
     "id": "project1",
     "type": "application",
@@ -43,11 +43,31 @@
   },
   "sap.ui5": {
     "flexEnabled": false,
+     "componentUsages": {
+      "requestComponent": {
+        "name":"project1.component.request",
+        "settings": {},
+        "componentData":{},
+        "lazy":true
+        },
+      "fiComponent": {
+        "name": "project1.component.fi",
+        "settings": {},
+        "componentData": {},
+        "lazy": true
+      }
+      },
     "dependencies": {
-      "minUI5Version": "1.139.0",
+      "minUI5Version": "1.102.1",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp":{},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell":{}
       }
     },
     "contentDensities": {
@@ -101,46 +121,44 @@
       },
       "routes": [
         {
-          "name": "Request",
+          "name": "home",
           "pattern": "",
-          "target": [
-            "Request"
-          ]
+          "target": "home"
         },
         {
-          "name": "CreateOrder",
-          "pattern": "CreateOrder/{num}",
-          "target": [
-              "CreateOrder"
-          ]
+          "name": "request",
+          "pattern": "request",
+          "target": {
+            "name": "request",
+            "prefix": "re"
+          }
         },
         {
-          "name": "OrderDetail",
-          "pattern": "OrderDetail/{num}",
-          "target": [
-            "OrderDetail"
-          ]
+          "name": "fi",
+          "pattern": "fi",
+          "target": {
+            "name": "fi",
+            "prefix": "fi"
+          }
         }
       ],
       "targets": {
-        "Request": {
-          "id": "Request",
-          "name": "Request",
+        "home": {
           "viewType": "XML",
           "transition": "slide",
-          "clearControlAggregation": false
+          "clearControlAggregation": false,
+          "viewId":"home",
+          "viewName": "home"
         },
-        "CreateOrder": {
-          "id": "CreateOrder",
-          "name": "CreateOrder",
-          "viewType": "XML",
-          "transition": "slide"
+        "request": {
+          "type": "Component",
+          "usage": "requestComponent",
+          "title": "Request"
         },
-        "OrderDetail": {
-          "id": "OrderDetail",
-          "name": "OrderDetail",
-          "viewType": "XML",
-          "transition": "slide"
+        "fi": {
+          "type": "Component",
+          "usage": "fiComponent",
+          "title": "Fi"
         }
       }
     },

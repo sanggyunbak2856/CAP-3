@@ -1,0 +1,97 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:t="sap.ui.table">
+
+  <t:Table
+      id="GLAccountCompanyTable"
+      rows="{GLMasterDetailCompanyModel>/}"
+      selectionMode="MultiToggle"
+      rowActionCount="1"
+      width="auto">
+
+    <t:extension>
+      <OverflowToolbar>
+        <Title id="CompanyTableName" text="회사 코드 지정" />
+        <ToolbarSpacer />
+        <Button text="생성" press="onCreateCompany" type="Transparent"/>
+      </OverflowToolbar>
+    </t:extension>
+
+    <t:columns>
+
+      <!-- 관리회계 영역 -->
+      <t:Column hAlign="Center">
+        <Label text="관리회계 영역"/>
+        <t:template>
+          <Text text="{GLMasterDetailCompanyModel>controllingArea}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 회사 코드 -->
+      <t:Column hAlign="Center">
+        <Label text="회사 코드"/>
+        <t:template>
+          <Text text="{GLMasterDetailCompanyModel>companyCode}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 회사 이름 -->
+      <t:Column hAlign="Center">
+        <Label text="회사 이름"/>
+        <t:template>
+          <Text text="{GLMasterDetailCompanyModel>companyName}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 계정 통화 -->
+      <t:Column hAlign="Center">
+        <Label text="계정 통화"/>
+        <t:template>
+          <Text text="{GLMasterDetailCompanyModel>accountCurrency}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 삭제 대상으로 표시 (Boolean -> 예/아니오) -->
+      <t:Column hAlign="Center">
+        <Label text="삭제 대상으로 표시"/>
+        <t:template>
+          <Text text="{= ${GLMasterDetailCompanyModel>markedForDeletion} === true ? '예' : '아니오'}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 미결 항목 관리 (Boolean -> 예/아니오) -->
+      <t:Column hAlign="Center">
+        <Label text="미결 항목 관리"/>
+        <t:template>
+          <Text text="{= ${GLMasterDetailCompanyModel>openItemMgmt} === true ? '예' : '아니오'}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 원장 그룹별 미결 항목 관리 (Boolean -> 예/아니오) -->
+      <t:Column hAlign="Center">
+        <Label text="원장 그룹별 미결 항목 관리"/>
+        <t:template>
+          <Text text="{= ${GLMasterDetailCompanyModel>groupOpenItemMgmt} === true ? '예' : '아니오'}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 자동 전기만 (Boolean -> 예/아니오) -->
+      <t:Column hAlign="Center">
+        <Label text="자동 전기만"/>
+        <t:template>
+          <Text text="{= ${GLMasterDetailCompanyModel>autoPostingOnly} === true ? '예' : '아니오'}"/>
+        </t:template>
+      </t:Column>
+
+      <!-- 전기 보류 (Boolean -> 예/아니오) -->
+      <t:Column hAlign="Center">
+        <Label text="전기 보류"/>
+        <t:template>
+          <Text text="{= ${GLMasterDetailCompanyModel>postingBlocked} === true ? '예' : '아니오'}"/>
+        </t:template>
+      </t:Column>
+    </t:columns>
+
+  </t:Table>
+</core:FragmentDefinition>

@@ -22,20 +22,20 @@
     "start": "cds-serve"
   },
   "cds": {
-    "build" : {
-      "tasks" : [
+    "build": {
+      "tasks": [
         {
-          "for" : "hana",
-          "dest" : "../db"
+          "for": "hana",
+          "dest": "../db"
         },
         {
-          "for" : "node-cf"
+          "for": "node-cf"
         }
       ]
     },
-    "requires" : {
-      "db" : {
-        "kind" : "hana-cloud"
+    "requires": {
+      "db": {
+        "kind": "hana-cloud"
       }
     }
   }

@@ -1,23 +1,25 @@
-<mvc:View controllerName="project1.controller.app"
+ <mvc:View
+    controllerName="project1.controller.app"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
     xmlns:tnt="sap.tnt"
-    displayBlock="true">
+    xmlns="sap.m">
     <tnt:ToolPage id="toolPage">
         <tnt:header>
             <tnt:ToolHeader>
-                <Image src="image/image.png" class="sapUiSmallMargin" height="30px" />
-                <MenuButton>
+                <Image src="image/image.png" class="sapUiSmallMargin" height="30px"  press="onHome" />
+                <MenuButton enabled="true" buttonMode="Split" text="물품요청">
                     <menu>
                         <Menu>
-                            <MenuItem text="물품 요청 목록"/>
-                            <MenuItem text="물품 요청 현황"/>
+                            <MenuItem text="물품 요청 목록" press="onRequest"/>
+                            <MenuItem text="응용 개발" press="onFi" />
                         </Menu>
                     </menu>
                 </MenuButton>
             </tnt:ToolHeader>
         </tnt:header>
+        <tnt:mainContents>
+            <App class="myAppDemoWT" id="app">
+            </App>
+        </tnt:mainContents>
     </tnt:ToolPage>
-    <App class="myAppDemoWT" id="app">
-    </App>
-</mvc:View>
+ </mvc:View>

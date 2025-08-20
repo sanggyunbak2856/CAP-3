@@ -1,0 +1,182 @@
+{
+  "_version": "1.42.0",
+  "sap.app": {
+    "id": "project1.fi",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.4",
+      "toolsId": "b639250a-8fd8-4d13-bc9c-9fffea3c0f96"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/gl/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.102.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp":{},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell":{}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.component.fi.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": false,
+        "settings": {
+          "operationMode": "Server",
+          "groupId": "$auto",
+          "synchronizationMode": "None",
+          "autoExpandSelect": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "project1.component.fi.view",
+        "async": true,
+        "viewPath": "project1.component.fi.view"
+      },
+      "routes": [
+        {
+          "name": "Fi_home",
+          "pattern": "",
+          "target": [
+            "Fi_home"
+          ]
+        },
+        {
+          "name": "GLMaster",
+          "pattern": "GLMaster",
+          "target": [
+            "GLMaster"
+          ]
+        },
+        {
+          "name": "GLMasterDetail",
+          "pattern": "GLMasterDetail/{num}",
+          "target": [
+            "GLMasterDetail"
+          ]
+        },
+        {
+          "name": "CreateGLMaster",
+          "pattern": "CreateGLMaster",
+          "target": [
+            "CreateGLMaster"
+          ]
+        },
+        {
+          "name": "CreateCompany",
+          "pattern": "CreateCompany/{num}",
+          "target": [
+            "CreateCompany"
+          ]
+        }
+      ],
+      "targets": {
+        "Fi_home": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId":"Fi_home",
+          "viewName": "Fi_home"
+        },
+        "GLMaster": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId":"GLMaster",
+          "viewName": "GLMaster"
+        },
+        "GLMasterDetail": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GLMasterDetail",
+          "viewName": "GLMasterDetail"
+        },
+        "CreateGLMaster": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "CreateGLMaster",
+          "viewName": "CreateGLMaster"
+        },
+        "CreateCompany": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "CreateCompany",
+          "viewName": "CreateCompany"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "project1.component.fi.view.app",
+      "type": "XML",
+      "id": "appView",
+      "async": true
+    }
+  }
+}

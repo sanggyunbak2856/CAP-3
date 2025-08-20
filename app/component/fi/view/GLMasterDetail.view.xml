@@ -1,0 +1,75 @@
+<mvc:View controllerName="project1.component.fi.controller.GLMasterDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:ux="sap.uxap"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+  <Page showNavButton="true" navButtonPress=".onNavBack">
+    <ux:ObjectPageLayout id="ObjectPageLayout"
+                         upperCaseAnchorBar="false"
+                         showAnchorBar="true"
+                         useIconTabBar="false">
+
+      <ux:headerTitle>
+        <ux:ObjectPageHeader objectTitle="{GLMasterDetail>/0/glId}" objectSubtitle="{GLMasterDetail>/0/description}">
+            <ux:actions> 
+                <Button text="편집" type="Emphasized" press=".onEdit" visible="{= !${editModel>/edit} }"/> 
+                <Button text="삭제" press=".onDelete" visible="{= !${editModel>/edit} }" />
+            </ux:actions>
+        </ux:ObjectPageHeader>
+      </ux:headerTitle>
+
+      <ux:sections>
+
+        <ux:ObjectPageSection titleUppercase="false" title="일반">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.GLMasterDetailGeneral" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <ux:ObjectPageSection titleUppercase="false" title="회사 코드 데이터">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <core:Fragment fragmentName="project1.component.fi.view.fragment.GLMasterDetailCompany" type="XML"/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <ux:ObjectPageSection titleUppercase="false" title="관리회계 데이터">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <Text text=" "/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <ux:ObjectPageSection titleUppercase="false" title="사용처">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <Text text=" "/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+      </ux:sections>
+    </ux:ObjectPageLayout>
+    <footer >
+      <OverflowToolbar visible="{editModel>/edit}">
+          <ToolbarSpacer />
+          <Button type="Emphasized" text="수정" press="onModify"/>
+          <Button type="Default" text="취소" press="onCancelEdit" />
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>

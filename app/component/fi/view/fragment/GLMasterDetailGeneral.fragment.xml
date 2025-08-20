@@ -1,0 +1,172 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+
+  <f:Form editable="false">
+    <f:title><core:Title text="기본정보"/></f:title>
+
+    <f:layout>
+      <f:ResponsiveGridLayout
+        labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+        columnsXL="2"  columnsL="2"  columnsM="1"
+        adjustLabelSpan="false" singleContainerFullSize="false"/>
+    </f:layout>
+
+    <f:formContainers>
+
+      <!-- 좌: 관리 -->
+      <f:FormContainer title="관리">
+        <f:formElements>
+
+          <!-- 계정과목표 (리스트, 빈칸 없음) -->
+          <f:FormElement label="계정과목표">
+            <f:fields>
+              <Text text="{GLMasterDetail>/0/chartOfAccounts}" visible="{= !${editModel>/edit} }"/>
+              <Select id="editChartOfAccounts"
+                      selectedKey="{GLMasterDetail>/0/chartOfAccounts}"
+                      visible="{editModel>/edit}" width="100%" forceSelection="true">
+                <core:Item key="CACN" text="CACN — 운영 CoA"/>
+                <core:Item key="GRP1" text="GRP1 — 그룹 CoA"/>
+                <core:Item key="LOC1" text="LOC1 — 국가/세무 CoA"/>
+              </Select>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- G/L 계정 유형 (리스트, 빈칸 없음) -->
+          <f:FormElement label="G/L 계정 유형">
+            <f:fields>
+              <Text text="{GLMasterDetail>/0/accountType}" visible="{= !${editModel>/edit} }"/>
+              <Select id="editAccountType"
+                      selectedKey="{GLMasterDetail>/0/accountType}"
+                      visible="{editModel>/edit}" width="100%" forceSelection="true">
+                <core:Item key="Balance Sheet Account"   text="Balance Sheet Account"/>
+                <core:Item key="Profit and Loss Account" text="Profit and Loss Account"/>
+              </Select>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- 계정 그룹 (편집 불가: 텍스트만) -->
+          <f:FormElement label="계정 그룹">
+            <f:fields>
+              <Text text="{GLMasterDetail>/0/accountGroup}"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+
+      <!-- 우: 내역 -->
+      <f:FormContainer title="내역">
+        <f:formElements>
+
+          <!-- 내역 (일반 인풋) -->
+          <f:FormElement label="내역">
+            <f:fields>
+              <Text  text="{= ${GLMasterDetail>/0/description} || '-' }" visible="{= !${editModel>/edit} }"/>
+              <Input id="editDescription"
+                     value="{GLMasterDetail>/0/description}"
+                     visible="{editModel>/edit}" width="100%" maxLength="120"/>
+            </f:fields>
+          </f:FormElement>
+
+          <!-- G/L 계정 설명 (일반 인풋) -->
+          <f:FormElement label="G/L 계정 설명">
+            <f:fields>
+              <Text  text="{GLMasterDetail>/0/glAccountExplanation}" visible="{= !${editModel>/edit} }"/>
+              <Input id="editGlAccountExplanation"
+                     value="{GLMasterDetail>/0/glAccountExplanation}"
+                     visible="{editModel>/edit}" width="100%" maxLength="60"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+
+      <!-- 좌(다음 줄): 연결 데이터 -->
+      <f:FormContainer title="연결 데이터">
+        <f:formElements>
+
+          <!-- 관계사 번호 (편집 불가) -->
+          <f:FormElement label="관계사 번호">
+            <f:fields>
+              <Text text="{= ${GLMasterDetail>/0/affiliateNumber} || '-' }"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+
+      <!-- 우(다음 줄): 관리 -->
+      <f:FormContainer title="관리">
+        <f:formElements>
+
+          <!-- 생성일/생성자: 조회 전용 -->
+          <f:FormElement label="생성일">
+            <f:fields>
+              <Text text="{
+                    path: 'GLMasterDetail>/0/createdAt',
+                    formatter: '.formatter.createdAtToAMPM'
+              }"/>
+            </f:fields>
+          </f:FormElement>
+          <f:FormElement label="생성자">
+            <f:fields><Text text="{GLMasterDetail>/0/createdBy}"/></f:fields>
+          </f:FormElement>
+
+          <!-- 그룹 계정과목표 (편집 불가) -->
+          <f:FormElement label="그룹 계정과목표">
+            <f:fields>
+              <Text text="{= ${GLMasterDetail>/0/groupChartOfAccounts} || '-' }"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+
+      <!-- 좌(마지막 줄): 기타 (체크박스 4종) -->
+      <f:FormContainer title="기타">
+        <f:formElements>
+
+          <f:FormElement label="생성 보류">
+            <f:fields>
+              <Text     text="{= ${GLMasterDetail>/0/createBlocked} ? '예' : '아니오'}" visible="{= !${editModel>/edit} }"/>
+              <CheckBox id="editCreateBlocked"
+                        selected="{GLMasterDetail>/0/createBlocked}"
+                        visible="{editModel>/edit}"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="전기 보류">
+            <f:fields>
+              <Text     text="{= ${GLMasterDetail>/0/postingBlocked} ? '예' : '아니오'}" visible="{= !${editModel>/edit} }"/>
+              <CheckBox id="editPostingBlocked"
+                        selected="{GLMasterDetail>/0/postingBlocked}"
+                        visible="{editModel>/edit}"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="계획 보류">
+            <f:fields>
+              <Text     text="{= ${GLMasterDetail>/0/planningBlocked} ? '예' : '아니오'}" visible="{= !${editModel>/edit} }"/>
+              <CheckBox id="editPlanningBlocked"
+                        selected="{GLMasterDetail>/0/planningBlocked}"
+                        visible="{editModel>/edit}"/>
+            </f:fields>
+          </f:FormElement>
+
+          <f:FormElement label="삭제 대상으로 표시">
+            <f:fields>
+              <Text     text="{= ${GLMasterDetail>/0/markedForDeletion} ? '예' : '아니오'}" visible="{= !${editModel>/edit} }"/>
+              <CheckBox id="editMarkedForDeletion"
+                        selected="{GLMasterDetail>/0/markedForDeletion}"
+                        visible="{editModel>/edit}"/>
+            </f:fields>
+          </f:FormElement>
+
+        </f:formElements>
+      </f:FormContainer>
+
+    </f:formContainers>
+  </f:Form>
+</core:FragmentDefinition>

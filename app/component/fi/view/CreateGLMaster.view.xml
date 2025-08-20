@@ -1,0 +1,222 @@
+<mvc:View
+  controllerName="project1.component.fi.controller.CreateGLMaster"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:ux="sap.uxap"
+  xmlns:core="sap.ui.core"
+  xmlns:form="sap.ui.layout.form"
+  displayBlock="true">
+
+  <Page showNavButton="false">
+    <ux:ObjectPageLayout id="CreateObjPage"
+                         upperCaseAnchorBar="false"
+                         showAnchorBar="true"
+                         useIconTabBar="false">
+
+      <!-- 헤더 -->
+      <ux:headerTitle>
+        <ux:ObjectPageHeader
+          objectTitle="신규 계정생성"/>
+      </ux:headerTitle>
+
+      <ux:sections>
+        <!-- ===== 섹션: 일반 ===== -->
+        <ux:ObjectPageSection titleUppercase="false" title="일반">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+
+                <!-- 상세페이지 느낌을 위한 Form (2열) -->
+                <form:Form editable="true">
+                  <form:title><core:Title text="기본정보"/></form:title>
+
+                  <form:layout>
+                    <form:ResponsiveGridLayout
+                      labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                      columnsXL="2"  columnsL="2"  columnsM="1"
+                      adjustLabelSpan="false" singleContainerFullSize="false"/>
+                  </form:layout>
+
+                  <form:formContainers>
+
+                    <!-- 좌: 관리 -->
+                    <form:FormContainer title="관리">
+                      <form:formElements>
+
+                        <!-- 계정번호 (조회 UI에 존재하므로 좌측 상단에 고정/편집불가) -->
+                        <form:FormElement label="계정번호*">
+                          <form:fields>
+                            <Input id="CreateGlId" placeholder="예: 10020000" editable="true"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <!-- 계정과목표 (리스트) -->
+                        <form:FormElement label="계정과목표">
+                          <form:fields>
+                            <Select id="CreateChartOfAccounts" width="100%" selectedKey="CACN" forceSelection="true">
+                              <core:Item key="CACN" text="CACN — 운영 CoA"/>
+                              <core:Item key="GRP1" text="GRP1 — 그룹 CoA"/>
+                              <core:Item key="LOC1" text="LOC1 — 국가/세무 CoA"/>
+                            </Select>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <!-- G/L 계정 유형 (리스트) -->
+                        <form:FormElement label="G/L 계정 유형">
+                          <form:fields>
+                            <Select id="CreateAccountType" width="100%" selectedKey="Balance Sheet Account" forceSelection="true">
+                              <core:Item key="Balance Sheet Account" text="Balance Sheet Account"/>
+                              <core:Item key="Profit and Loss Account" text="Profit and Loss Account"/>
+                            </Select>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <!-- 계정 그룹 -->
+                        <form:FormElement label="계정 그룹">
+                          <form:fields>
+                            <Input id="CreateAccountGroup" maxLength="10"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                      </form:formElements>
+                    </form:FormContainer>
+
+                    <!-- 우: 내역 -->
+                    <form:FormContainer title="내역">
+                      <form:formElements>
+
+                        <!-- 내역 -->
+                        <form:FormElement label="내역">
+                          <form:fields>
+                            <TextArea id="CreateDescription" rows="2" maxLength="120"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <!-- G/L 계정 설명 -->
+                        <form:FormElement label="G/L 계정 설명">
+                          <form:fields>
+                            <TextArea id="CreateGlAccountExplanation" rows="2" maxLength="60"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                      </form:formElements>
+                    </form:FormContainer>
+
+                    <!-- 좌(다음 줄): 연결 데이터 -->
+                    <form:FormContainer title="연결 데이터">
+                      <form:formElements>
+
+                        <!-- 관계사 번호 -->
+                        <form:FormElement label="관계사 번호">
+                          <form:fields>
+                            <Input id="CreateAffiliateNumber" maxLength="20"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                      </form:formElements>
+                    </form:FormContainer>
+
+                    <!-- 우(다음 줄): 관리 -->
+                    <form:FormContainer title="관리">
+                      <form:formElements>
+
+                        <!-- 생성일/생성자: 생성화면에서는 텍스트 자리만 -->
+                        <form:FormElement label="생성일">
+                          <form:fields><Text text="-" /></form:fields>
+                        </form:FormElement>
+                        <form:FormElement label="생성자">
+                          <form:fields><Text text="-" /></form:fields>
+                        </form:FormElement>
+
+                        <!-- 그룹 계정과목표 -->
+                        <form:FormElement label="그룹 계정과목표">
+                          <form:fields>
+                            <Input id="CreateGroupChartOfAccounts" maxLength="10"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                      </form:formElements>
+                    </form:FormContainer>
+
+                    <!-- 좌(마지막 줄): 기타 -->
+                    <form:FormContainer title="기타">
+                      <form:formElements>
+
+                        <form:FormElement label="생성 보류">
+                          <form:fields>
+                            <Switch id="CreateCreateBlocked" state="false"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="전기 보류">
+                          <form:fields>
+                            <Switch id="CreatePostingBlocked" state="false"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="계획 보류">
+                          <form:fields>
+                            <Switch id="CreatePlanningBlocked" state="false"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="삭제 대상으로 표시">
+                          <form:fields>
+                            <Switch id="CreateMarkedForDeletion" state="false"/>
+                          </form:fields>
+                        </form:FormElement>
+
+                      </form:formElements>
+                    </form:FormContainer>
+
+                  </form:formContainers>
+                </form:Form>
+
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- ===== 섹션: 회사 코드 데이터 ===== -->
+        <ux:ObjectPageSection titleUppercase="false" title="회사 코드 데이터">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks>
+                <!-- 필요 시 테이블/프래그먼트로 교체 가능 -->
+                <Text text=" "/>
+              </ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- ===== 섹션: 관리회계 데이터 ===== -->
+        <ux:ObjectPageSection titleUppercase="false" title="관리회계 데이터">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks><Text text=" "/></ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+        <!-- ===== 섹션: 사용처 ===== -->
+        <ux:ObjectPageSection titleUppercase="false" title="사용처">
+          <ux:subSections>
+            <ux:ObjectPageSubSection>
+              <ux:blocks><Text text=" "/></ux:blocks>
+            </ux:ObjectPageSubSection>
+          </ux:subSections>
+        </ux:ObjectPageSection>
+
+      </ux:sections>
+    </ux:ObjectPageLayout>
+
+    <!-- Footer: 항상 표시, 기존 핸들러 유지 -->
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <Button type="Emphasized" text="생성" press="onCreate"/>
+        <Button type="Default" text="취소" press="onBack"/>
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>

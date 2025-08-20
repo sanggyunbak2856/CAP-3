@@ -7,7 +7,7 @@ sap.ui.define([
 ], function (Controller, JSONModel, formatter, Fragment, MessageToast) {
     "use strict";
 
-    return Controller.extend("project1.controller.OrderDetail", {
+    return Controller.extend("project1.component.request.controller.OrderDetail", {
         formatter: formatter,
 
         onInit: function() {
@@ -74,7 +74,7 @@ sap.ui.define([
             if(!this.nameDialog) {
                 this.nameDialog = Fragment.load({
                     id: oView.getId(),
-                    name: "project1.view.fragment.OrderRejectDialog",
+                    name: "project1.component.request.view.fragment.OrderRejectDialog",
                     controller: this
                 }).then(function (oDialog) {
                     oView.addDependent(oDialog);
@@ -95,6 +95,8 @@ sap.ui.define([
 
             let url = "/odata/v4/request/Request/" + temp.request_number;
             await this.onUpdate(url, temp);
+            this.onCancelRejectReason(); // 창 닫
+            this.onBack();
         },
 
         onCancelRejectReason: function() {

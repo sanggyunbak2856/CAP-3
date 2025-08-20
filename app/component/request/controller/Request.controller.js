@@ -6,13 +6,16 @@ sap.ui.define([
     "sap/ui/core/Fragment",
     "sap/ui/model/Sorter",
     "sap/ui/model/json/JSONModel",
-    "sap/m/MessageToast"
-], (Controller, formatter, Filter, FilterOperator, Fragment, Sorter, JSONModel, MessageToast) => {
+    "sap/m/MessageToast",
+    "sap/ui/export/Spreadsheet",
+    "sap/ui/export/library"
+], (Controller, formatter, Filter, FilterOperator, Fragment, Sorter, JSONModel, MessageToast, Spreadsheet, exportLibrary) => {
     "use strict";
 
     let totalNumber;
+    const EdmType = exportLibrary.EdmType;
 
-    return Controller.extend("project1.controller.Request", {
+    return Controller.extend("project1.component.request.controller.Request", {
         formatter: formatter,
 
         onInit: async function() {
@@ -53,19 +56,20 @@ sap.ui.define([
             let ReqDate = this.byId("ReqDate").getValue();
             let ReqStatus = this.byId("ReqStatus").getSelectedKey();
 
-            if(ReqDate) {
-                let ReqYear = ReqDate.split(".")[0];
-                let ReqMonth = ReqDate.split(".")[1].padStart(2, '0');
-                ReqDate=ReqYear+ "-"+ ReqMonth;
+            var aFilter = [];
+            if (ReqDate) {
+                ReqDate = ReqDate.slice(0, 7); // "YYYY-MM"
+                console.log(ReqDate)
+                aFilter.push(new Filter("request_date", FilterOperator.Contains, ReqDate));
             }
 
-            var aFilter = [];
-
-            if(ReqNum) {aFilter.push(new Filter("request_number",FilterOperator.Contains, ReqNum))}
+            if(ReqNum) {aFilter.push(new Filter("request_number",FilterOperator.EQ, ReqNum))}
             if(ReqGood) {aFilter.push(new Filter("request_product", FilterOperator.Contains,ReqGood))}
             if(Requester) {aFilter.push(new Filter("requestor",FilterOperator.Contains, Requester))}
-            if(ReqDate) {aFilter.push(new Filter("request_date", FilterOperator.Contains,ReqDate))}
             if(ReqStatus) {aFilter.push(new Filter("request_state",FilterOperator.Contains, ReqStatus))}
+
+            console.log(ReqStatus)
+            console.log(aFilter)
 
             let oTable = this.byId("RequestTable").getBinding("rows");
             oTable.filter(aFilter);
@@ -75,7 +79,7 @@ sap.ui.define([
             if(!this.byId("SortDialog")) {
                 Fragment.load({
                     id: this.getView().getId(),
-                    name: "project1.view.fragment.SortDialog",
+                    name: "project1.component.request.view.fragment.SortDialog",
                     controller: this
                 }).then(function (oDialog) {
                     this.getView().addDependent(oDialog);
@@ -99,13 +103,6 @@ sap.ui.define([
             let oBinding = this.byId("RequestTable").getBinding("rows");
             oBinding.sort(aSorters);
         },
-        onReset: function() {
-            this.byId("ReqNum").setValue("");
-            this.byId("ReqGood").setValue("");
-            this.byId("Requester").setValue("");
-            this.byId("ReqDate").setValue("");
-            this.byId("ReqStatus").setSelectedIndex(0);
-        },
         onShowRejectionReason: function(oEvent) {
 
             let SelectedNumID = oEvent.getParameters().id.slice(-2);
@@ -127,7 +124,7 @@ sap.ui.define([
             if(!this.nameDialog) {
                 this.nameDialog = Fragment.load({
                     id: oView.getId(),
-                    name: "project1.view.fragment.ShowRejectDialog",
+                    name: "project1.component.request.view.fragment.ShowRejectDialog",
                     controller: this
                 }).then(function (oDialog) {
                     oView.addDependent(oDialog);
@@ -199,6 +196,93 @@ sap.ui.define([
                     "Content-Type" : "application/json;IEEE754Compatible=true"
                 }
             })
+        },
+        onRequesthome: function() {
+            this.getOwnerComponent().getRouter().navTo("Request_home")
+        },
+        onDataExport: function() {
+            let aCols, oRowBinding, oSettings, oSheet, oTable;
+
+            oTable = this.byId('RequestTable');
+            oRowBinding = oTable.getBinding("rows");
+            aCols = this.createColumnConfig();
+
+            console.log(oRowBinding)
+            let oList = [];
+            for(let j = 0; j < oRowBinding.oList.length; j++) {
+                if(oRowBinding.aIndices.indexOf(j) > -1) {
+                    oList.push(oRowBinding.oList[j]);
+                }
+            }
+
+            for(let i = 0; i < oList.length; i++) {
+                if(oList[i].request_state === 'A') {
+                    oList[i].request_state = '승인';
+                }
+                if(oList[i].request_state === 'B') {
+                    oList[i].request_state = '처리 대기';
+                }
+                if(oList[i].request_state === 'C') {
+                    oList[i].request_state = '반려';
+                }
+            }
+
+            oSettings = {
+                workbook: {
+                    columns: aCols,
+                    hierarchyLevel: 'Level'
+                },
+                dataSource: oList,
+                fileName: 'RequestTable.xlsx',
+                worker: false
+            };
+
+            oSheet = new Spreadsheet(oSettings);
+            oSheet.build().finally(function() {
+                oSheet.destroy();
+            })
+        },
+
+        createColumnConfig: function() {
+            const aCols = [];
+
+            aCols.push({
+                label:'요청번호',
+                property: 'request_number',
+                type: EdmType.Int32
+            });
+
+            aCols.push({
+                label:'요청물품',
+                property: 'request_product',
+                type:EdmType.String
+            });
+
+            aCols.push({
+                label:'물품개수',
+                property: 'request_quantity',
+                type: EdmType.Int32
+            });
+
+            aCols.push({
+                label:'요청자',
+                property: 'requestor',
+                type: EdmType.String
+            });
+
+            aCols.push({
+                label:'요청일자',
+                property: 'request_date',
+                type: EdmType.String
+            });
+
+            aCols.push({
+                label:'처리상태',
+                property: 'request_state',
+                type: EdmType.String
+            });
+
+            return aCols;
         }
         
     });

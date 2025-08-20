@@ -1,0 +1,114 @@
+<mvc:View controllerName="project1.component.fi.controller.CreateCompany"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true">
+    <f:DynamicPage id="page" headerExpanded="false" showFooter="true" toggleHeaderOnTitleClick="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox>
+                        <Title text="회사 코드 데이터 생성" />
+                    </HBox>
+                </f:heading>
+                <f:snappedContent>
+                    <form:SimpleForm layout="ResponsiveGridLayout">
+                        <form:content>
+
+                            <VBox>
+                                <Label text="G/L 계정번호"/>
+                                <Input id="CompanyCompanyGlAccount" editable="false"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="회사 코드"/>
+                                <Input id="CompanyCompanyCode" maxLength="4"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="회사명"/>
+                                <Input id="CompanyCompanyName" maxLength="60"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="관리회계영역"/>
+                                <Input id="CompanyControllingArea" maxLength="4"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="통화"/>
+                                <Input id="CompanyAccountCurrency" maxLength="3"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="오픈아이템 관리"/>
+                                <Switch id="CompanyOpenItemMgmt"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="그룹 오픈아이템 관리"/>
+                                <Switch id="CompanyGroupOpenItemMgmt"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="자동전표만 허용"/>
+                                <Switch id="CompanyAutoPostingOnly"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="전기 차단"/>
+                                <Switch id="CompanyPostingBlocked"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="삭제 표시"/>
+                                <Switch id="CompanyMarkedForDeletion"/>
+                                <layoutData>
+                                    <layout:GridData span="XL6 L6 M3 S12" />
+                                </layoutData>
+                            </VBox>
+
+                        </form:content>
+                    </form:SimpleForm>
+                </f:snappedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="생성" press="onCreate"/>
+                <Button type="Default" text="취소" press="onBack"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>
